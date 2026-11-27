@@ -147,21 +147,24 @@ for (let i = 0; i < CFG.ribbonSteps; i++){
   });
 }
 
-// 红色挂饰球
-const baubles = [];
-for (let i = 0; i < 52; i++){
-  const t = 0.05 + Math.pow(Math.random(), 1.1) * 0.86;   // 避开树尖与最底部
-  const y = -1 + 2 * t;
-  const rMax = R * (1 - t);
-  const a = Math.random() * Math.PI * 2;
-  baubles.push({
-    x: Math.cos(a) * rMax * 0.86,
-    y: y,
-    z: Math.sin(a) * rMax * 0.86,
-    size: 0.017 + 0.013 * Math.random(),
-    col: ['#d20a24','#e01230','#b80d22','#e8352f','#ff2b3c'][i % 5],
-    ph: Math.random() * Math.PI * 2
-  });
+// 红色灯珠（两条更密的螺旋，作为红色装饰，替代实心球）
+const redLights = [];
+for (let st = 0; st < 2; st++){
+  const n = 54;
+  for (let i = 0; i < n; i++){
+    const k = i / (n - 1);
+    const y = -0.92 + 1.68 * k;
+    const t = (y + 1) / 2;
+    const rMax = R * (1 - t);
+    const a = k * Math.PI * 2 * 2.35 + st * Math.PI + 0.85;
+    redLights.push({
+      x: Math.cos(a) * rMax * 0.93,
+      y: y,
+      z: Math.sin(a) * rMax * 0.93,
+      size: 0.010 + 0.005 * Math.random(),
+      ph: Math.random() * Math.PI * 2
+    });
+  }
 }
 
 // 雪
@@ -484,8 +487,8 @@ function frame(now){
     pr.p = p; pr.type = 1;
     tmpA.push(pr);
   }
-  for (let i = 0; i < baubles.length; i++){
-    const p = baubles[i];
+  for (let i = 0; i < redLights.length; i++){
+    const p = redLights[i];
     const pr = project(p.x, p.y, p.z, cosY, sinY, cosX, sinX);
     pr.sx += sway*(0.5+0.5*p.y);
     pr.p = p; pr.type = 2;
@@ -535,27 +538,19 @@ function frame(now){
       const spr = glowSprite(p.red ? '#ff3b46' : '#ffffff');
       ctx.drawImage(spr, it.sx - box*0.5, it.sy - box*0.5, box, box);
     } else {
-      // 红色挂饰球：外圈柔光 + 实心红球 + 高光
-      const pulse = (0.72 + 0.28*Math.sin(t*1.5 + p.ph)) * Math.min(1, (p.y + 1) / 0.16);
-      const spr = glowSprite(p.col);
-      const box = p.size*it.kk*3.6;
-      ctx.globalAlpha = Math.min(1, (0.28 + 0.34*depth) * pulse * (1 + 0.7*lightUp));
+      // 红色灯珠：柔和光晕 + 亚像素高亮芯
+      const pulse = 0.55 + 0.45*Math.sin(t*1.9 + p.ph);
+      const bf = Math.min(1, (p.y + 1) / 0.18);
+      const spr = glowSprite('#ff2436');
+      const box = p.size*it.kk*5.2;
+      ctx.globalAlpha = Math.min(1, (0.34 + 0.44*depth) * pulse * bf * (1 + 0.8*lightUp));
       ctx.drawImage(spr, it.sx - box*0.5, it.sy - box*0.5, box, box);
 
-      ctx.globalCompositeOperation = 'source-over';
-      const rad = Math.max(1.6, p.size*it.kk*0.95);
-      ctx.globalAlpha = 0.92;
-      ctx.fillStyle = p.col;
+      ctx.globalAlpha = Math.min(1, (0.45 + 0.35*depth) * pulse * bf);
+      ctx.fillStyle = 'rgba(255,205,200,0.95)';
       ctx.beginPath();
-      ctx.arc(it.sx, it.sy, rad, 0, Math.PI*2);
+      ctx.arc(it.sx, it.sy, Math.max(0.9, p.size*it.kk*0.3), 0, Math.PI*2);
       ctx.fill();
-      ctx.globalAlpha = 0.55;
-      ctx.fillStyle = '#ffe9e6';
-      ctx.beginPath();
-      ctx.arc(it.sx - rad*0.32, it.sy - rad*0.32, rad*0.32, 0, Math.PI*2);
-      ctx.fill();
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = 1;
     }
   }
   ctx.globalAlpha = 1;
