@@ -47,12 +47,39 @@ gh api -X POST "repos/{owner}/christmas-tree/pages" --input pages.json
 
 上线地址：`https://<你的用户名>.github.io/christmas-tree/`
 
+## 特效清单
+
+- 3D 螺旋灯带（5 条，可跑马流动）
+- 2100 个松针点构成的锥形体积
+- 极光背景（三团缓慢漂移的加色光雾）
+- 流星：随机间隔划线而过，带拖尾
+- 地面倒影：灯点镜像压在地面，随高度衰减
+- 树身摇摆：树底固定、树顶轻摆
+- 上升金粉：树体内部飘起的金色微粒
+- 点击/触摸光爆：涟漪圆环 + 全场灯瞬间提亮
+- 顶星八射线星芒 + 呼吸脉动
+- 双层雪花（近处带柔光，制造景深）
+- 镜头呼吸微缩放、金色渐变标题、暗角
+
 ## 想改点什么
 
-- 灯色：`PALETTE` 数组，按 `#rrggbb` 加色
-- 灯带圈数：`for (let s = 0; s < 5; s++)` 里的 `5` 与 `t * Math.PI * 2 * 2.15` 里的 `2.15`
-- 松针密度：`for (let i = 0; i < 2100; i++)`
-- 背景色 / 标题：`layout()` 里的 `bgGrad` 与 `.hud h1` 样式
+所有参数集中在 `CFG` 对象（`index.html` 里搜索 `const CFG`）：
+
+| 字段 | 含义 |
+| --- | --- |
+| `lightStrands` / `lightPerStrand` | 灯带条数 / 每条灯点数 |
+| `lightTurns` | 灯带绕树圈数 |
+| `leafCount` | 松针点数 |
+| `baubleCount` | 挂饰数量 |
+| `snowCount` / `emberCount` | 雪花 / 上升金粉数量 |
+| `spinSpeed` | 自动旋转速度（弧度/毫秒） |
+| `waveSpeed` | 跑马灯光波速度 |
+| `swayAmount` | 树身摇摆幅度 |
+| `meteorMin` / `meteorMax` | 流星间隔（秒） |
+| `reflect` | 地面倒影压缩比，设 0 关闭 |
+
+配色改 `PALETTE`（灯色）、`LEAF_COLORS`（松针绿）。标题改 `.hud h1` 里的文字，字号在第 30 行附近。
+
 
 ## 兼容性
 
