@@ -2,9 +2,19 @@
 
 一个单文件、零依赖的圣诞树网页：3D 螺旋灯带 + 松针体积点云 + 飘雪 + 顶星，Canvas 2D 手写透视投影，双击 `index.html` 就能看，也能直接托管在 GitHub Pages。
 
+## 两个版本
+
+| 文件 | 风格 |
+| --- | --- |
+| `index.html` | 彩灯版：深绿树体 + 多色彩灯 + 极光流星 |
+| `tiffany.html` | 冰晶版：蒂芙尼蓝白粒子锥体 + 发光缎带 + 星云尘带，点击点亮 |
+
+`index.html` 是仓库根页面（`https://selonn.github.io/christmas-tree/`），冰晶版在 `https://selonn.github.io/christmas-tree/tiffany.html`。想换主页面，把 `tiffany.html` 重命名为 `index.html` 即可。
+
 ## 文件
 
-- `index.html` — 全部内容（HTML + CSS + JS 内联，无外部请求）
+- `index.html` — 彩灯版，全部内容（HTML + CSS + JS 内联，无外部请求）
+- `tiffany.html` — 冰晶版，同样单文件零依赖
 - `deploy-to-github.ps1` — 一条命令建仓库、推送、开启 GitHub Pages
 
 ## 本地打开
